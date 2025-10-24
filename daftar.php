@@ -80,13 +80,59 @@
             <h1>Data Registrasi User</h1>
             
             <?php if (isset($_POST['submit'])): ?>
+                <?php
+                    // input
+                    $first = isset($_POST['first_name']) ? htmlspecialchars($_POST['first_name']) : '';
+                    $last = isset($_POST['last_name']) ? htmlspecialchars($_POST['last_name']) : '';
+                    $nama_lengkap = $first . ' ' . $last;  
+                    $kota = isset($_POST['kota']) ? htmlspecialchars($_POST['kota']) : '';
+                    $umur_raw = isset($_POST['umur']) ? $_POST['umur'] : '';
+                    
+                    $umur = is_numeric($umur_raw) ? intval($umur_raw) : 0;
+
+                    //umur minimal 10
+                    if ($umur < 10) {
+                        echo '<div style="text-align:center; color:#dc3545; padding:20px;">';
+                        echo '<h3>Error: Umur minimal adalah 10</h3>';
+                        echo '<p>Silakan masukkan umur minimal 10 tahun.</p>';
+                        echo '<div class="back-button"><a href="index.html">Kembali ke Form Registrasi</a></div>';
+                        echo '</div>';
+                    } else {
+                ?>
+
                 <div class="success-message">
                     Registrasi Berhasil!
                 </div>
-                
+
+                <table>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Lengkap</th>
+                        <th>Umur</th>
+                        <th>Asal Kota</th>
+                    </tr>
+                    <?php
+                        // loop genap
+                        for ($num = 2; $num <= $umur; $num += 2) {
+                            if ($num == 4 || $num == 8) continue;
+                            
+                            echo '<tr>';
+                            echo '<td>' . $num . '</td>';
+                            echo '<td>' . $nama_lengkap . '</td>';
+                            echo '<td>' . $umur . ' tahun</td>';
+                            echo '<td>' . $kota . '</td>';
+                            echo '</tr>';
+                        }
+                    ?>
+                    </tbody>
+                </table>
+
                 <div class="back-button">
                     <a href="index.html">Kembali ke Form Registrasi</a>
                 </div>
+                <?php
+                    } 
+                ?>
             <?php else: ?>
                 <div style="text-align: center; color: #dc3545; padding: 20px;">
                     <h3>Error: Data tidak ditemukan</h3>

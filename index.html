@@ -2,6 +2,17 @@
     <head>
         <title>::Registration Page::</title>
         <style type="text/css">
+            input[type=number]::-webkit-outer-spin-button,
+            input[type=number]::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+            /* Firefox */
+            input[type=number] {
+                -moz-appearance: textfield;
+                appearance: textfield;
+            }
+
             body{
                 display: flex;
                 justify-content: center;
@@ -28,7 +39,7 @@
         </style>
     </head>
     <body>
-        <form>
+        <form action="daftar.php" method="post" autocomplete="off">
             <table>
                 <tr>
                     <td colspan="2" style="text-align: center; font-size: 24px; font-weight: bold; padding-bottom: 20px;">
@@ -37,15 +48,19 @@
                 </tr>
                 <tr>
                     <td>Nama Depan:</td>
-                    <td><input type="text" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;"></td>
+                    <td><input type="text" name="first_name" autocomplete="off" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;"></td>
                 </tr>
                 <tr>
                     <td>Nama Belakang:</td>
-                    <td><input type="text" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;"></td>
+                    <td><input type="text" name="last_name" autocomplete="off" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;"></td>
                 </tr>
                 <tr>
                     <td>Asal Kota:</td>
-                    <td><input type="text" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;"></td>
+                    <td><input type="text" name="kota" autocomplete="off" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;"></td>
+                </tr>
+                <tr>
+                    <td>Umur:</td>
+                    <td><input type="number" name="umur" autocomplete="off" required min="0" max="150" style="padding: 8px; width: 100px; border: 1px solid #ccc; border-radius: 4px;"></td>
                 </tr>
                 <tr>
                     <td colspan="2" style="text-align: center; padding-top: 20px;">
